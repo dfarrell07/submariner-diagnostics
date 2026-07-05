@@ -22,13 +22,11 @@ Segment 2 (Inter-cluster): Local-GW → Remote-GW
 | ---------- | ------------- | ---------------------------------------- |
 | connected  | connected     | Datapath healthy - STOP HERE             |
 | connected  | error         | Segment 1: Local routing (this guide)    |
-| error      | connected     | Investigate GW health check issue        |
 | error      | error         | Segment 2: Tunnel (tunnel-analysis.md)   |
 
 **Early Exit:**
 - If Gateway=connected AND RouteAgent=connected → Skip OVN verification entirely
-- If Gateway=error AND RouteAgent=error → Fix tunnel first (Segment 2), then come back to this
-- If Gateway=error AND RouteAgent=connected → Unusual case, investigate why GW health check fails despite full path working
+- If Gateway=error → Fix tunnel first, then come back to this
 
 ## What Submariner Configures for OVN-K
 
@@ -131,7 +129,7 @@ Submariner configures different components based on node role and OVN topology.
 
 **Files:**
 - `cluster*/gather/cluster*/gateway.yaml` - Gateway CR
-- `cluster*/routeagents.yaml` - RouteAgent CRs (all nodes)
+- `cluster*/gather/cluster*/routeagents_*.yaml` - RouteAgent per node
 
 **Find active gateway:**
 ```yaml
@@ -237,7 +235,7 @@ spec:
 
 ### If ALL Checks Pass
 
-**Configuration appears correct** - Submariner appears to have configured OVN-K as expected.
+**Configuration is correct** - Submariner configured OVN-K as expected.
 
 **Next steps:**
 1. Check OVN-K pinger tcpdump to identify failed segment
