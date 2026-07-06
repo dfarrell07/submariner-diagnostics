@@ -1,6 +1,8 @@
 BASE_BRANCH ?= devel
 export BASE_BRANCH
 
+SHELLCHECK_ARGS += collect-full-diagnostics.sh bin/quick-analyze.sh bin/analyze-remote.sh
+
 ifneq (,$(DAPPER_HOST_ARCH))
 
 # Running in Dapper
